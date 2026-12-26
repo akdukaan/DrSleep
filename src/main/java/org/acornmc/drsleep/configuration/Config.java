@@ -14,7 +14,6 @@ import java.util.logging.Level;
 public class Config {
 
     public static String LANGUAGE_FILE = "lang-en.yml";
-    public static boolean ENABLE_BSTATS = true;
     public static String TIME_FORMAT = "yyyy-MM-dd HH:mm:ss z";
     public static boolean CLEAR_LIST_DAILY = true;
     public static boolean DEBUG = false;
@@ -24,7 +23,6 @@ public class Config {
 
     private static void init() {
         LANGUAGE_FILE = getString("language-file", LANGUAGE_FILE);
-        ENABLE_BSTATS = getBoolean("enable-bstats", true);
         TIME_FORMAT = getString("time-format", TIME_FORMAT);
         CLEAR_LIST_DAILY = getBoolean("clear-list-daily", true);
         DEBUG = getBoolean("debug", false);

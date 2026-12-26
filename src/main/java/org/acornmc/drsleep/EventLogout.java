@@ -10,6 +10,8 @@ public class EventLogout implements Listener {
     @EventHandler
     public void onLogout(final PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        Util.processPlayerRemoval(player);
+        for (ManagedWorld m : ManagedWorld.managedWorlds.values()) {
+            m.preventingSleep.remove(player);
+        }
     }
 }

@@ -11,7 +11,7 @@ public class EventPlayerWorldSwitch implements Listener {
     @EventHandler
     public void onPlayerChangedWorld(final PlayerChangedWorldEvent event) {
         final Player player = event.getPlayer();
-        boolean success = Util.processPlayerRemoval(player);
+        boolean success = Util.processPlayerRemoval(player, event.getFrom());
         if (!success) return;
         Lang.send(player, Lang.NOW_ALLOWING_SKIP);
     }

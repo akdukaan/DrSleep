@@ -3,6 +3,7 @@ package org.acornmc.drsleep;
 import org.acornmc.drsleep.configuration.Config;
 import org.acornmc.drsleep.configuration.Lang;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerBedEnterEvent;
@@ -12,7 +13,7 @@ import static org.acornmc.drsleep.DrSleep.plugin;
 
 public class EventPlayerBedEnter implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerBedEnter(final PlayerBedEnterEvent event) {
         if (!event.getBedEnterResult().toString().equals("OK")) return;
         Player player = event.getPlayer();
@@ -35,25 +36,56 @@ public class EventPlayerBedEnter implements Listener {
             nightSkipped(w, player);
             return;
         }
+        if (m.transitionLeader == null) {
+            m.transitionLeader = player;
+        }
         new BukkitRunnable() {
             @Override
             public void run() {
                 if (!m.preventingSleep.isEmpty()) {
                     Lang.send(player, Lang.CANNOT_SKIP);
+                    // Paper ignores teleports of sleeping players, so wake the player first
+                    if (player.isSleeping()) {
+                        player.wakeup(false);
+                    }
                     player.teleport(event.getBed().getLocation());
-                    cancel();
+                    stop();
+                    return;
                 }
                 if (!player.isSleeping()) {
-                    cancel();
+                    boolean wasLeader = m.transitionLeader == player;
+                    stop();
+                    // The server may have skipped the rest of the night itself and woken everyone up
+                    if (wasLeader && w.getTime() < 12542) {
+                        nightSkipped(w, player);
+                    }
+                    return;
                 }
+                if (m.transitionLeader == null) {
+                    if (w.getTime() < 12542) {
+                        // Another sleeping player already finished skipping this night
+                        cancel();
+                        return;
+                    }
+                    m.transitionLeader = player;
+                }
+                // Only one sleeping player at a time moves time forward
+                if (m.transitionLeader != player) return;
 
                 long addedTime = w.getTime() + Config.SMOOTH_TRANSITION_TICKS;
                 // 23400 is the time when the day resets to 0
                 w.setTime(addedTime > 23400 ? 0L : addedTime);
                 // 12542 is the time when night starts
                 if (w.getTime() < 12542) {
-                    cancel();
+                    stop();
                     nightSkipped(w, player);
+                }
+            }
+
+            private void stop() {
+                cancel();
+                if (m.transitionLeader == player) {
+                    m.transitionLeader = null;
                 }
             }
         }.runTaskTimer(plugin, 1L, 1L);

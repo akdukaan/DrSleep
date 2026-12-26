@@ -10,7 +10,16 @@ public class Util {
      * @return true if it worked
      */
     public static boolean processPlayerRemoval(Player player) {
-        World w = player.getWorld();
+        return processPlayerRemoval(player, player.getWorld());
+    }
+
+    /**
+     *
+     * @param player the player to remove
+     * @param w the world whose list the player should be removed from
+     * @return true if it worked
+     */
+    public static boolean processPlayerRemoval(Player player, World w) {
         ManagedWorld m = getManagedWorld(w);
         if (m == null) return false;
         if (m.preventingSleep.contains(player)) {

@@ -40,6 +40,7 @@ public class Lang {
         SKIPPED_NIGHT = getString("skipped-night", SKIPPED_NIGHT);
         CANNOT_SKIP = getString("cannot-skip", CANNOT_SKIP);
         DISALLOWED_WORLD = getString("disallowed-world", DISALLOWED_WORLD);
+        NO_PERMISSION = getString("no-permission", NO_PERMISSION);
         LIST_CLEARED = getString("list-cleared", LIST_CLEARED);
         ALREADY_ALLOWING_SLEEP = getString("already-allowing-sleep", ALREADY_ALLOWING_SLEEP);
         ALREADY_PREVENTING_SLEEP = getString("already-preventing-sleep", ALREADY_PREVENTING_SLEEP);
@@ -88,8 +89,9 @@ public class Lang {
      * @param message   Message to send
      */
     public static void send(CommandSender recipient, String message) {
-        if (recipient != null && !message.isEmpty()) {
-            for (String part : colorize(message).split("\n")) {
+        String colorized = colorize(message);
+        if (recipient != null && !colorized.isEmpty()) {
+            for (String part : colorized.split("\n")) {
                 recipient.sendMessage(part);
             }
         }

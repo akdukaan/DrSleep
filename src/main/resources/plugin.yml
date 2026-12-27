@@ -7,7 +7,7 @@ description: A fair sleeping solution
 load: STARTUP
 commands:
   allowsleep:
-    description: adds you to the nosleep list
+    description: removes you from the nosleep list
     usage: /<command>
     permission: drsleep.preventsleep
   preventsleep:

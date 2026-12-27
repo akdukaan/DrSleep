@@ -2,8 +2,10 @@ package org.acornmc.drsleep;
 
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.WorldInitEvent;
+import org.bukkit.event.world.WorldUnloadEvent;
 
 public class EventWorldInit implements Listener {
 
@@ -15,5 +17,10 @@ public class EventWorldInit implements Listener {
             Debug.log("managing world");
             ManagedWorld.managedWorlds.put(w, new ManagedWorld(w));
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onWorldUnload(WorldUnloadEvent event) {
+        ManagedWorld.managedWorlds.remove(event.getWorld());
     }
 }

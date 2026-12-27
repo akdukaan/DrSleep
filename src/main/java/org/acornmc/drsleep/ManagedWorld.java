@@ -12,6 +12,8 @@ public class ManagedWorld {
 
     public HashSet<Player> preventingSleep = new HashSet<>();
     public World world;
+    // The sleeping player whose task is currently moving time forward during a smooth transition
+    public Player transitionLeader;
 
     public ManagedWorld(World world) {
         this.world = world;

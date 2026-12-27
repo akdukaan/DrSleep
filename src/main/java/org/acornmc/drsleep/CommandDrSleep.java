@@ -61,6 +61,7 @@ public class CommandDrSleep implements TabExecutor {
                 for (ManagedWorld mw : ManagedWorld.managedWorlds.values()) {
                     mw.clearPreventingSleep();
                 }
+                Lang.send(sender, Lang.LIST_CLEARED);
                 return true;
             }
 
@@ -76,6 +77,7 @@ public class CommandDrSleep implements TabExecutor {
                 return true;
             }
             mw.clearPreventingSleep();
+            Lang.send(sender, Lang.LIST_CLEARED);
             return true;
         }
         return false;
@@ -89,16 +91,16 @@ public class CommandDrSleep implements TabExecutor {
             if (sender.hasPermission("drsleep.reload")) {
                 list.add("reload");
             }
-            if (sender.hasPermission("drmap.clear")) {
+            if (sender.hasPermission("drsleep.clear")) {
                 list.add("clear");
             }
-            if (sender.hasPermission("drmap.list")) {
+            if (sender.hasPermission("drsleep.list")) {
                 list.add("list");
             }
             return StringUtil.copyPartialMatches(args[0], list, new ArrayList<>());
         }
         if (args.length == 2) {
-            if (sender.hasPermission("drmap.clear")) {
+            if (sender.hasPermission("drsleep.clear")) {
                 for (World w : ManagedWorld.managedWorlds.keySet()) {
                     list.add(w.getName());
                 }

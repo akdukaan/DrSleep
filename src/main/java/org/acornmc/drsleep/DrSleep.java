@@ -34,6 +34,7 @@ public final class DrSleep extends JavaPlugin {
 
         int pluginId = 16042;
         new Metrics(this, pluginId);
+        UpdateChecker.run(this, "drsleep");
 
         List<World> worlds = Bukkit.getWorlds();
         for (World w : worlds) {
